@@ -2,9 +2,9 @@
 
 选出冰箱里已有的食材，冰箱小厨会从 36 道家常菜中找出主料齐全的菜，并列出其他菜谱还缺哪些主料。食材库收录 45 种食材，涵盖蔬菜、肉蛋、水产、菌菇、豆制品和主食。每道菜都有成品示意图、用量和做法，喜欢的菜谱可以收藏。
 
-**[打开冰箱小厨](https://whitehorse47.github.io/fridge-kitchen/) · [查看项目源码](https://github.com/whiteHorse47/fridge-kitchen)**
+**[打开菜谱网站](https://whitehorse47.github.io/fridge-kitchen/) · [注册和登录完整版](https://whitehorse25.pythonanywhere.com/#account) · [查看项目源码](https://github.com/whiteHorse47/fridge-kitchen)**
 
-网页已开放食材匹配、菜谱浏览和访客收藏。注册、登录和用户管理需要独立的 Python 服务，当前公开站点正在接入。复现部署可参照下文的[免费上线说明](#免费上线)。
+在 GitHub Pages 可以直接匹配食材、浏览菜谱和收藏喜欢的菜。需要跨设备保存时，请打开独立托管的完整版。线上已验证注册、登录，以及管理员搜索、停用和恢复账号。自行部署可参照下文的[免费上线说明](#免费上线)。
 
 ## 本地运行完整版
 
@@ -27,6 +27,8 @@ python server/app.py admin --email your-name@example.com
 ```
 
 4. 管理员打开「我的账号 → 用户管理」，可按昵称或邮箱查找用户、授予或撤销管理员角色、停用或重新启用账号。每次变更需在界面确认。系统会保留至少一名启用的管理员，角色变更、停用或改密均会使相关账号的既有会话失效。
+
+已有管理员可直接进入线上完整版，选择「登录」，填写已获授权的邮箱和密码。登录成功后点击「用户管理」即可打开管理列表。[线上账号入口](https://whitehorse25.pythonanywhere.com/#account)
 
 账号、个人食材和收藏保存在 SQLite。Windows 默认数据库为 `%LOCALAPPDATA%\FridgeKitchen\accounts.sqlite3`，其他平台默认使用 `$XDG_DATA_HOME/fridge-kitchen/` 或 `~/.local/share/fridge-kitchen/`。可用 `FRIDGE_DB` 或 `--db` 指定其他路径；启动服务和管理命令须指向同一个数据库。数据库应保存在项目发布目录之外。
 
@@ -73,9 +75,11 @@ python server/app.py admin --email your-name@example.com
 | 2026-11-30 | 首版围绕冰箱里的现有食材推荐菜谱，收录 12 种食材和 9 道菜，支持查看缺料、用量和步骤，并可收藏。 | 默认选择番茄、鸡蛋、土豆、青椒，可推荐 7 道菜。番茄炒蛋和青椒土豆丝主料齐全。 |
 | 2026-12-03 | 根据“食材和菜谱太少了”的反馈，新增 33 种食材和 27 道菜，加入水产等选择；新增「菜谱大全」，支持按菜类和多个关键词交叉检索。 | 同样四种食材能推荐 13 道菜。只选西兰花和虾仁时，西兰花炒虾仁为 100%，滑蛋虾仁与冬瓜虾仁汤各为 50%。 |
 | 2026-12-03 | 加入注册、登录、个人清单和管理员用户管理。 | 不同账号保持独立的食材及收藏，停用后会话失效；两个设备并发收藏不同菜谱时两项均保留。 |
-| 2026-12-06 | 针对本机地址无法从其他设备打开的问题，将项目发布到公开仓库，启用 GitHub Pages，并为独立账号服务增加 PythonAnywhere 部署模板。 | 公网首页及 36 张菜图加载成功。用默认 4 种食材匹配出 13 道菜，可打开番茄炒蛋的烹饪步骤。账号服务已通过本地测试，公网验收待完成。 |
+| 2026-12-06 | 将项目发布到公开仓库，启用 GitHub Pages，在 PythonAnywhere 部署独立的账号服务，并为账号配置脚本添加版本标记以刷新浏览器缓存。 | 公网首页及 36 张菜图加载成功。默认 4 种食材可匹配 13 道菜。线上注册、登录、按昵称和邮箱搜索用户、停用与恢复均通过。普通账号访问管理接口返回 403；停用后旧会话与再次登录均返回 401，恢复后登录返回 200。 |
 
 ## 免费上线
+
+当前作品的菜谱首页由 GitHub Pages 托管，账号完整版与 API 由 PythonAnywhere 托管。下列步骤用于将同一套源码部署到自己的账号。[公开仓库](https://github.com/whiteHorse47/fridge-kitchen) · [菜谱首页](https://whitehorse47.github.io/fridge-kitchen/) · [账号完整版](https://whitehorse25.pythonanywhere.com/#account)
 
 ### 1. 把最新源码上传到 GitHub
 
@@ -111,10 +115,12 @@ python3.12 ~/fridge-kitchen/server/app.py admin --email your-name@example.com --
 
 ### 4. 让 GitHub Pages 连接完整版，取得提交链接
 
-1. 在 GitHub 仓库中编辑 `js/config.js`，将最后一行改成下面的形式并提交到 `main`。用 **Web** 页的实际 HTTPS 域名替换 `YOUR_USERNAME.pythonanywhere.com`，保留末尾的 `/api`。Pages 上的「登录 / 注册」会将用户带到这个域名输入密码。[GitHub Pages 的使用范围](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits#usage-limits)
+1. 在 GitHub 仓库中编辑 `js/config.js`，将示例配置里的 HTTPS 域名换成自己在 **Web** 页看到的实际域名，保留末尾的 `/api`，提交到 `main`。这会让 Pages 上的「登录 / 注册」引导用户前往账号服务，同时保留本机和完整版的同源接口。[GitHub Pages 的使用范围](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits#usage-limits)
 
    ```js
-   window.FRIDGE_API_BASE = "https://YOUR_USERNAME.pythonanywhere.com/api";
+   window.FRIDGE_API_BASE = location.hostname.endsWith(".github.io")
+     ? "https://YOUR_USERNAME.pythonanywhere.com/api"
+     : "";
    ```
 
 2. 在 GitHub 仓库 **Settings → Pages → Build and deployment** 下，将 **Source** 选为 **Deploy from a branch**，再选 **main**、**/(root)**，点击 **Save**。在 **Actions** 中等待 Pages 任务成功，回到 **Settings → Pages** 点击 **Visit site**。[GitHub 官方发布配置](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -126,7 +132,7 @@ python3.12 ~/fridge-kitchen/server/app.py admin --email your-name@example.com --
 
 1. 在支持 Docker 和持久卷的服务器或托管平台上，用项目根目录的 `Dockerfile` 构建单实例服务。容器使用 Gunicorn 运行完整版网页和 API，默认端口为 `8765`，也可由平台提供 `PORT`。将可写持久卷挂载到 `/data`，容器用户 UID/GID 为 `10001`。[Gunicorn 发布版本](https://pypi.org/project/gunicorn/27.0.1/)
 2. 让托管平台或反向代理提供 HTTPS。在平台设置 `FRIDGE_PUBLIC_ORIGIN` 为完整公开来源，例如 `https://kitchen.example.com`，替换为自己的实际域名。完整版和 API 共用这个来源。打开 `/api/health` 应看到 `{"ok":true}`，再访问 `/#account` 测试注册。
-3. 将 Pages 版本的 `js/config.js` 改为 `window.FRIDGE_API_BASE = "https://kitchen.example.com/api";`，替换为实际域名，提交并重新发布。在 Pages 点击账号入口后，核对跳转域名。数据库、密码和会话令牌都不需要写入配置文件。
+3. 在 `js/config.js` 的 GitHub Pages 分支中填入 Docker 服务的公开地址（例如 `https://kitchen.example.com/api`），提交并重新发布。在 Pages 点击账号入口后，核对跳转域名。
 4. 在容器终端执行 `python server/app.py admin --email 你的已注册邮箱` 设置首位管理员。后续服务更新与重启继续挂载同一个数据卷。
 
 已有 Docker 环境时，可先在本机验证容器；以下命令使用命名卷保存数据。

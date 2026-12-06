@@ -1,4 +1,5 @@
-// 本机完整版由 python server/app.py serve 提供，默认自动连接 /api。
-// 公开部署时填入自己账号服务的 HTTPS 地址（含 /api），同域部署也可填 "/api"。
-// 这里仅存放公开的服务地址。
-window.FRIDGE_API_BASE = "";
+// GitHub Pages 将登录与注册引向完整版网站。自行部署时请填写自己的 HTTPS API 地址。
+// 本机及独立托管的完整版由服务器提供同源 /api。
+window.FRIDGE_API_BASE = location.hostname.endsWith(".github.io")
+  ? "https://whitehorse25.pythonanywhere.com/api"
+  : "";
